@@ -98,8 +98,8 @@ You can run the integration tests like this:
 ./check.sh itest
 ```
 
-Just like when compiling the crate, the `GODOT4_BIN` environment variable can be used to supply the path and filename of your Godot executable.
-Otherwise, a binary named `godot4` in your PATH is used.
+Just like when compiling the crate, the `GDRUST_GODOT_BIN` environment variable can be used to supply the path and filename of your Godot executable.
+Otherwise, a binary named `godot` in your PATH is used.
 
 
 ### Formatting
