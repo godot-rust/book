@@ -141,8 +141,8 @@ godot = { ..., features = ["api-4-2-1"] }
 If you want to freely choose a Godot binary on your local machine from which the GDExtension API is generated, you can use the Cargo feature
 `api-custom`. If enabled, this will look for a Godot binary in two locations, in this order:
 
-1. The environment variable `GODOT4_BIN`.
-2. The binary `godot4` in your `PATH`.
+1. The environment variable `GDRUST_GODOT_BIN`.
+2. The binary `godot` in your `PATH`.
 
 Generated code inside the `godot::builtin`, `godot::classes` and `godot::global` modules may now look different from stable releases.
 Note that we [do not give any support or compatibility guarantees][no-custom-support] for custom-built GDExtension APIs.
@@ -151,23 +151,24 @@ Working with the `api-custom` feature requires the `bindgen` crate, as such you 
 Consult the [setup page][setup-llvm] for more information.
 
 
-### Setting `GODOT4_BIN` to a relative path
+### Setting `GDRUST_GODOT_BIN` to a relative path
 
-If you have multiple Godot workspaces on a machine, you may want a workspace-independent method of setting the `GODOT4_BIN` environment variable.
-This way, the matching Godot editor binary for that workspace is always used in the build process, without having to set `GODOT4_BIN` differently
-for each location.
+If you have multiple Godot workspaces on a machine,
+you may want a workspace-independent method of setting the `GDRUST_GODOT_BIN` environment variable.
+This way, the matching Godot editor binary for that workspace is always used in the build process,
+without having to set `GDRUST_GODOT_BIN` differently for each location.
 
-You can do this by configuring Cargo to set `GODOT4_BIN` to a relative path for you, in `.cargo/config.toml`.
+You can do this by configuring Cargo to set `GDRUST_GODOT_BIN` to a relative path for you, in `.cargo/config.toml`.
 
 In the root of your Rust project, create `.cargo/config.toml` with the example content shown below, modifying the editor path as needed to find
 your binary. The path you set will be resolved relatively to the location of the `.cargo` directory.
 
 ```toml
 [env]
-GODOT4_BIN = { value = "../godot/bin/godot.linuxbsd.editor.x86_64", relative = true, force = true }
+GDRUST_GODOT_BIN = { value = "../godot/bin/godot.linuxbsd.editor.x86_64", relative = true, force = true }
 ```
 
-(If you want to override `config.toml` by setting `GODOT4_BIN` in your environment, remove `force = true`.)
+(If you want to override `config.toml` by setting `GDRUST_GODOT_BIN` in your environment, remove `force = true`.)
 
 Test your change by running `cargo build`.
 
@@ -180,6 +181,28 @@ See [The Cargo Book](https://doc.rust-lang.org/cargo/reference/config.html) for 
 [compat]: compatibility.md
 [no-custom-support]: compatibility.md#out-of-scope
 [setup-llvm]: ../intro/setup.md#llvm
+
+
+### Using a custom `extension_api.json`
+
+Instead of directly pointing to a Godot binary,
+you can alternatively use the `api-custom-json` feature with the `GDRUST_GODOT_API_JSON` environment variable
+pointing to an [extension API file](https://docs.godotengine.org/en/stable/tutorials/scripting/cpp/build_system/scons.html#using-a-custom-api-file).
+
+You can generate this extension API yourself using the command-line (optionally omit the `-with-docs` if you do not need them):
+`$ godot --headless --dump-extension-api-with-docs`
+
+If targeting a Godot version newer than the latest stable release,
+you may need to specify `GDRUST_GODOT_INTERFACE_JSON` as well if accessing newer methods.
+This can be generated similiarly: `$ godot --headless --dump-gdextension-interface-json`
+
+Like `GDRUST_GODOT_BIN`, you can optionally specify these environment variables under `.cargo/config.toml` for consistency:
+
+```toml
+[env]
+GDRUST_GODOT_API_JSON = { value = "./api/extension_api.json", relative = true, force = true }
+GDRUST_GODOT_INTERFACE_JSON = { value = "./api/gdextension_interface.json", relative = true, force = true }
+```
 
 <br>
 

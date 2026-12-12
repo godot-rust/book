@@ -67,7 +67,7 @@ Open `Cargo.toml` and modify it as follows:
 [package]
 name = "rust_project" # Part of dynamic library name; we use {YourCrate} placeholder.
 version = "0.1.0"     # You can leave version and edition as-is for now.
-edition = "2021"
+edition = "2024"
 
 [lib]
 crate-type = ["cdylib"]  # Compile this crate to a dynamic C library.
@@ -119,7 +119,7 @@ First, add an empty `.gdextension` file anywhere in your `godot` subfolder. In c
 ```ini
 [configuration]
 entry_symbol = "gdext_rust_init"
-compatibility_minimum = 4.1
+compatibility_minimum = 4.7
 reloadable = true
 
 [libraries]
@@ -228,7 +228,7 @@ that should solve the most common problems.
 
 - Have you run `cargo build`?
 - In `Cargo.toml`, have you set `crate-type = ["cdylib"]`?
-- Does Godot crash immediately on opening your project? Run `godot4 path/to/project.godot` from the terminal to see the error output.
+- Does Godot crash immediately on opening your project? Run `godot path/to/project.godot` from the terminal to see the error output.
 - In `my-extension.gdextension`, have you set `entry_symbol = "gdext_rust_init"`?  No other symbol can work.
 - Are the paths set in `my-extension.gdextension` correct?
   - Are you sure?  Double check `/rust/target/debug/` to see if the name of the `.so`/`.dll`/`.dylib` is spelled the way you expect.
@@ -238,8 +238,9 @@ that should solve the most common problems.
 - Are your godot-rust and Godot versions compatible? See [this page][versioning] for how to select the correct versions.
 - Did you try clearing the Godot cache, i.e. deleting all files in the `.godot` folder except for `extension_list.cfg`?
 - In case you use `api-custom`, do you have
-  - Godot in your `PATH` as `godot4`,
-  - or an environment variable called `GODOT4_BIN`, containing the path to the Godot executable?
+  - Godot in your `PATH` as `godot`,
+  - or an environment variable called `GDRUST_GODOT_BIN`, containing the path to the Godot executable?
+- If you are using `api-custom-json`, do you have a `GDRUST_GODOT_API_JSON` environment variable pointing to a valid `extension_api.json` file?
 - Is your directory structure like this below?  It's much easier when you ask for help if it is.
 
 ```txt

@@ -15,8 +15,8 @@ Before we can start writing Rust code, we need to install a few tools.
 While you can write Rust code without the Godot engine, we highly recommend to install Godot for quick feedback loops.
 For the rest of the tutorial, we assume that you have Godot 4 installed and available either:
 
-- in your `PATH` as `godot4`,
-- or an environment variable called `GODOT4_BIN`, containing the path to the Godot executable.
+- in your `PATH` as `godot`,
+- or an environment variable called `GDRUST_GODOT_BIN`, containing the path to the Godot executable.
 
 
 ### Godot from pre-built binaries
